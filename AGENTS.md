@@ -25,4 +25,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tests\Invoke-DiskPulseTestSu
 - **Packaged lifecycle & user data**: current-user permissions only (no admin elevation). `%LOCALAPPDATA%\DiskPulse\data` must survive upgrade and uninstall; extraction is hash-verified and atomic; migration is idempotent, non-destructive, and skips reparse points. Never mutate real user runtime data during tests or QA.
 - **Persistence**: atomic writes for CSV/HTML/`Write-AtomicJson`; `scans.jsonl` compaction preserves running and snapshot-backed events.
 - **AI security**: strictly opt-in; DPAPI-only secret storage; never leak API keys to HTML/logs/tests/commits; HTTPS for remote endpoints (loopback HTTP only); `-MaximumRedirection 0` with no Authorization forwarding; sanitize untrusted AI output via `ConvertTo-DiskPulseSafeJSON`; tests must never call real AI providers or external networks.
-- **Releases**: every release/version bump/tag/push requires explicit authorization and loading `.agents/skills/diskpulse-release/SKILL.md`.
+- **Releases**: version bumps and tags also require explicit authorization. For any release load `.agents/skills/diskpulse-release/SKILL.md`.
